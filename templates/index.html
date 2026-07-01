@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood-Based Music Generator (From Face)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Mood-Based Music Generator</h1>
+            <p class="subtitle">Detect your emotion from webcam and get Spotify song recommendations</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Webcam Section -->
+            <section class="card webcam-card">
+                <h2>Webcam</h2>
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="capture-canvas" class="hidden"></canvas>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-start" class="btn btn-primary">Start Camera</button>
+                    <button id="btn-detect" class="btn btn-secondary" disabled>Detect Mood</button>
+                    <button id="btn-songs" class="btn btn-accent" disabled>Get Songs</button>
+                </div>
+
+                <p id="camera-status" class="status-text">Click "Start Camera" to enable webcam.</p>
+            </section>
+
+            <!-- Mood Result Section -->
+            <section class="card mood-card">
+                <h2>Detected Mood</h2>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing your face...</p>
+                </div>
+
+                <div id="mood-result" class="mood-result">
+                    <div class="mood-placeholder">
+                        <span class="emoji">🎭</span>
+                        <p>Your mood will appear here after detection.</p>
+                    </div>
+                </div>
+
+                <div id="error-box" class="error-box hidden"></div>
+            </section>
+        </main>
+
+        <!-- Songs Section -->
+        <section class="card songs-section">
+            <h2>Recommended Songs</h2>
+            <div id="songs-loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching songs from Spotify...</p>
+            </div>
+            <div id="songs-container" class="songs-grid">
+                <p class="empty-text">Songs will appear here based on your mood.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>MCA Project — Flask + OpenCV + FER + Spotify API</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

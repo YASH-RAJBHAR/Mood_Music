@@ -1,0 +1,20 @@
+# Render deployment config
+# Note: Free tier (512 MB RAM) is too small for TensorFlow + FER.
+# Use at least Starter plan for this app.
+
+services:
+  - type: web
+    name: mood-music-generator
+    runtime: python
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: FLASK_DEBUG
+        value: false
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false

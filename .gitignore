@@ -1,0 +1,6 @@
+venv/
+.env
+__pycache__/
+*.pyc
+database/mood_history.db
+.DS_Store
